@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/825754584577549780/faf2b8e60b3144a6b73a456b545605fa/artifacts
+end_time: 1798196077880
+entry_point_name: ''
+experiment_id: '825754584577549780'
+lifecycle_stage: active
+run_id: faf2b8e60b3144a6b73a456b545605fa
+run_name: gradient_boosting-test
+run_uuid: faf2b8e60b3144a6b73a456b545605fa
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798196064765
+status: 3
+tags: []
+user_id: RAHUL

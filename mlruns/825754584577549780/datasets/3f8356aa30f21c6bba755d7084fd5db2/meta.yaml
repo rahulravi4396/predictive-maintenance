@@ -1,0 +1,16 @@
+digest: e6c6724f
+name: ai4i2020
+profile: '{"num_rows": 10000, "num_elements": 140000}'
+schema: '{"mlflow_colspec": [{"type": "long", "name": "UDI", "required": true}, {"type":
+  "string", "name": "Product ID", "required": true}, {"type": "string", "name": "Type",
+  "required": true}, {"type": "double", "name": "Air temperature [K]", "required":
+  true}, {"type": "double", "name": "Process temperature [K]", "required": true},
+  {"type": "long", "name": "Rotational speed [rpm]", "required": true}, {"type": "double",
+  "name": "Torque [Nm]", "required": true}, {"type": "long", "name": "Tool wear [min]",
+  "required": true}, {"type": "long", "name": "Machine failure", "required": true},
+  {"type": "long", "name": "TWF", "required": true}, {"type": "long", "name": "HDF",
+  "required": true}, {"type": "long", "name": "PWF", "required": true}, {"type": "long",
+  "name": "OSF", "required": true}, {"type": "long", "name": "RNF", "required": true}]}'
+source: '{"tags": {"mlflow.user": "RAHUL", "mlflow.source.name": "src\\train.py",
+  "mlflow.source.type": "LOCAL"}}'
+source_type: code

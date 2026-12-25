@@ -1,0 +1,6 @@
+artifact_location: mlflow-artifacts:/825754584577549780
+creation_time: 1798195800781
+experiment_id: '825754584577549780'
+last_update_time: 1798195800781
+lifecycle_stage: active
+name: equipment-failure-prediction

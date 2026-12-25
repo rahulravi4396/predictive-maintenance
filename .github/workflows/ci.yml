@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Run API tests
+        run: python -m pytest
+
+      - name: Build Docker image
+        run: docker build -t predictive-maintenance-api .
+
+      - name: Smoke test Compose API
+        run: |
+          docker compose up -d --build
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8000/ > /dev/null; then
+              break
+            fi
+            sleep 3
+          done
+          curl --fail --silent http://127.0.0.1:8000/ | grep '"status":"ok"'
+          curl --fail --silent \
+            --header 'Content-Type: application/json' \
+            --data '{"Type":"L","Air temperature [K]":300,"Process temperature [K]":310,"Rotational speed [rpm]":1500,"Torque [Nm]":40,"Tool wear [min]":100}' \
+            http://127.0.0.1:8000/predict | grep '"machine_failure"'
+
+      - name: Stop Compose API
+        if: always()
+        run: docker compose down
